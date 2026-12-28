@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Iddenox</title>
+  <link rel="icon" type="image/png" href="logo_yellow_clean.png">
+  <meta name="description" content="Solicita tu auditoría piloto gratuita de 50 filas y recibe el NDA y el canal cifrado.">
+
+  <!-- Google Fonts: Poppins (400, 600, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            idyellow: '#F4D036',
+            idblack: '#0C0E12',
+            idwhite: '#FFFFFF',
+            idgray: '#F5F6F7',
+            idborder: '#D9DDE2',
+            idmuted: '#525866',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0C0E12;
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    *, *::before, *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      background-image: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controles deslizantes editoriales: línea fina y selector cuadrado */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: #0C0E12;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="selection:bg-idblack selection:text-idyellow font-sans"><header class="w-full bg-idyellow border-b border-black/10 sticky top-0 z-50">
+    <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Logo Iddenox sobre Amarillo (Alineado a la izquierda) -->
+      <a href="index.html" class="flex items-center space-x-3 group shrink-0">
+        <img src="logo_white_clean.png" alt="Iddenox Logo" class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-none">
+          Iddenox
+        </span>
+      </a>
+
+      <!-- Navegación central amplia con espacio desahogado -->
+            <nav class="hidden lg:flex items-center space-x-6 text-xs uppercase font-bold tracking-wider text-idblack">
+        <a href="index.html" class="hover:opacity-75 transition-opacity">Inicio</a>
+        <a href="que-hacemos.html" class="hover:opacity-75 transition-opacity">Qué hacemos</a>
+        <a href="planes.html" class="hover:opacity-75 transition-opacity">Planes</a>
+        <a href="quienes-somos.html" class="hover:opacity-75 transition-opacity">Quiénes somos</a>
+        <a href="confidencialidad.html" class="hover:opacity-75 transition-opacity">Confidencialidad</a>
+        <a href="contacto.html" class="hover:opacity-75 transition-opacity">Contacto</a>
+      </nav>
+
+      <!-- Botón de acción alineado a la derecha extrema -->
+      <div class="flex items-center shrink-0">
+        <a href="contacto.html" class="px-4 py-2 bg-idblack text-idyellow font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-white hover:text-idblack transition-all">
+          Auditar 50 Filas
+        </a>
+      </div>
+    </div>
+  </header><section class="bg-idwhite py-16 lg:py-24"><div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12"><div id="contacto" class="scroll-mt-24 mt-20 pt-16 border-t-2 border-idblack">
+        <div class="grid grid-cols-1 lg:grid-cols-12 border border-idblack bg-idwhite">
+
+          <!-- Columna izquierda: Especificación del piloto de 50 filas -->
+          <div class="lg:col-span-5 p-7 sm:p-10 bg-idblack text-idwhite flex flex-col justify-between">
+            <div>
+              <div class="inline-block bg-idyellow text-idblack text-[11px] font-extrabold uppercase tracking-[0.16em] px-2.5 py-1 mb-6">
+                Sin costo &middot; Cero riesgo
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                Solicita tu auditoría piloto gratuita de 50 filas.
+              </h3>
+              <p class="text-xs sm:text-sm text-white/75 leading-relaxed mt-4">
+                Envíanos una muestra anonimizada de 50 registros de tu catálogo, facturación, bancos o almacén. En 48 horas entregamos un dictamen técnico con las inconsistencias exactas detectadas.
+              </p>
+
+              <dl class="mt-8 pt-6 border-t border-white/15 space-y-5 text-xs">
+                <div>
+                  <dt class="uppercase tracking-[0.14em] text-idyellow font-semibold">01. Qué envías</dt>
+                  <dd class="text-white/80 mt-1">50 filas anonimizadas en CSV, Excel o XML (sin nombres sensibles).</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-[0.14em] text-idyellow font-semibold">02. Qué recibes en 48 horas</dt>
+                  <dd class="text-white/80 mt-1">Dictamen de integridad, duplicados, cruces rotos y monto estimado en riesgo.</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-[0.14em] text-idyellow font-semibold">03. Protección contractual</dt>
+                  <dd class="text-white/80 mt-1">NDA firmado previamente y borrado verificado al finalizar la revisión.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/15 text-xs text-white/70">
+              Contacto directo:
+              <a href="mailto:contacto@iddenox.com" class="text-idyellow font-semibold underline underline-offset-4 ml-1">
+                contacto@iddenox.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Formulario funcional (FormSubmit + IDs conservados) -->
+          <div class="lg:col-span-7 p-7 sm:p-10">
+            <div class="pb-5 mb-7 border-b border-idborder">
+              <div class="text-xs font-extrabold uppercase tracking-[0.16em] text-idblack">Solicitud de diagnóstico</div>
+              <p class="text-xs text-idmuted mt-1">Te respondemos con el NDA y el canal cifrado para enviar tu muestra.</p>
+            </div>
+
+            <form action="https://formsubmit.co/contacto@iddenox.com" method="POST" class="space-y-5">
+
+              <!-- Configuración oculta de FormSubmit -->
+              <input type="hidden" name="_subject" value="Nuevo Lead B2B - Iddenox">
+              <input type="hidden" name="_captcha" value="false">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-nombre" class="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-2">
+                    Nombre y cargo
+                  </label>
+                  <input id="form-nombre" type="text" name="Nombre" required placeholder="Ej: Director de Finanzas / Contralor" class="w-full px-4 py-3 bg-idgray border border-idborder text-idblack text-sm placeholder-idmuted/60 focus:outline-none focus:border-idblack focus:bg-idwhite transition-colors">
+                </div>
+                <div>
+                  <label for="form-empresa" class="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-2">
+                    Empresa
+                  </label>
+                  <input id="form-empresa" type="text" name="Empresa" required placeholder="Ej: Comercializadora Nacional SA" class="w-full px-4 py-3 bg-idgray border border-idborder text-idblack text-sm placeholder-idmuted/60 focus:outline-none focus:border-idblack focus:bg-idwhite transition-colors">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-correo" class="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-2">
+                    Correo corporativo
+                  </label>
+                  <input id="form-correo" type="email" name="Correo" required placeholder="contacto@empresa.com" class="w-full px-4 py-3 bg-idgray border border-idborder text-idblack text-sm placeholder-idmuted/60 focus:outline-none focus:border-idblack focus:bg-idwhite transition-colors">
+                </div>
+                <div>
+                  <label for="form-erp" class="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-2">
+                    Sistema / ERP actual
+                  </label>
+                  <input id="form-erp" type="text" name="ERP" placeholder="Dynamics, SAP B1, Aspel, Microsip, SQL..." class="w-full px-4 py-3 bg-idgray border border-idborder text-idblack text-sm placeholder-idmuted/60 focus:outline-none focus:border-idblack focus:bg-idwhite transition-colors">
+                </div>
+              </div>
+
+              <div>
+                <label for="form-mensaje" class="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-2">
+                  Punto de dolor principal (opcional)
+                </label>
+                <textarea id="form-mensaje" name="Mensaje" rows="3" placeholder="Ej: Diferencias entre kardex de almacén y facturas timbradas, duplicidad de registros o CFDI cancelados sin aviso en el SAT..." class="w-full px-4 py-3 bg-idgray border border-idborder text-idblack text-sm placeholder-idmuted/60 focus:outline-none focus:border-idblack focus:bg-idwhite transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 bg-idblack text-idyellow font-extrabold text-xs uppercase tracking-[0.16em] border border-idblack hover:bg-idyellow hover:text-idblack transition-colors cursor-pointer">
+                Enviar solicitud a contacto@iddenox.com &rarr;
+              </button>
+
+              <p class="text-[11px] text-idmuted pt-1 leading-relaxed">
+                Tus datos están estrictamente protegidos conforme a la LFPDPPP. Firmamos convenio de confidencialidad (NDA) antes de manipular cualquier base de datos.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section><footer class="bg-idblack text-idwhite py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800 items-center">
+        
+        <!-- Logo en Footer -->
+        <div class="md:col-span-6 flex items-center space-x-3">
+          <img src="logo_yellow_clean.png" alt="Iddenox Logo" class="h-10 w-auto object-contain">
+          <div>
+            <span class="text-2xl font-black tracking-tight text-white leading-none">Iddenox</span>
+            <p class="text-xs text-slate-400 mt-1">Conciliación Operativa & Automatización de Bases de Datos</p>
+          </div>
+        </div>
+
+        <!-- Contacto Directo Oficial -->
+        <div class="md:col-span-6 flex flex-col md:items-end space-y-1 text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="text-idyellow font-bold">Contacto Corporativo:</span>
+            <a href="mailto:contacto@iddenox.com" class="text-white hover:text-idyellow transition-colors font-bold underline underline-offset-2">
+              contacto@iddenox.com
+            </a>
+          </div>
+          <div class="text-slate-400">
+            Ciudad de México, México &bull; Cobertura Nacional
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright y Leyenda Legal -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          &copy; 2026 Iddenox. Todos los derechos reservados.
+        </div>
+        <div class="flex items-center space-x-6">
+          <span>Confidencialidad Garantizada</span>
+          <span>&bull;</span>
+          <span>Cumplimiento LFPDPPP</span>
+          <span>&bull;</span>
+          <a href="confidencialidad.html" class="hover:text-white">Términos de Servicio</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>

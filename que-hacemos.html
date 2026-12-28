@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qué hacemos | Auditoría de Bases de Datos · Iddenox</title>
+  <link rel="icon" type="image/png" href="logo_yellow_clean.png">
+  <meta name="description" content="Qué auditamos y cómo funciona nuestro motor de conciliación: integridad, duplicados, consistencia, trazabilidad y conciliación ERP, SAT, banco e inventario.">
+
+  <!-- Google Fonts: Poppins (400, 600, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            idyellow: '#F4D036',
+            idblack: '#0C0E12',
+            idwhite: '#FFFFFF',
+            idgray: '#F5F6F7',
+            idborder: '#D9DDE2',
+            idmuted: '#525866',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0C0E12;
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    *, *::before, *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      background-image: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controles deslizantes editoriales: línea fina y selector cuadrado */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: #0C0E12;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="selection:bg-idblack selection:text-idyellow font-sans"><header class="w-full bg-idyellow border-b border-black/10 sticky top-0 z-50">
+    <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Logo Iddenox sobre Amarillo (Alineado a la izquierda) -->
+      <a href="index.html" class="flex items-center space-x-3 group shrink-0">
+        <img src="logo_white_clean.png" alt="Iddenox Logo" class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-none">
+          Iddenox
+        </span>
+      </a>
+
+      <!-- Navegación central amplia con espacio desahogado -->
+            <nav class="hidden lg:flex items-center space-x-6 text-xs uppercase font-bold tracking-wider text-idblack">
+        <a href="index.html" class="hover:opacity-75 transition-opacity">Inicio</a>
+        <a href="que-hacemos.html" class="hover:opacity-75 transition-opacity">Qué hacemos</a>
+        <a href="planes.html" class="hover:opacity-75 transition-opacity">Planes</a>
+        <a href="quienes-somos.html" class="hover:opacity-75 transition-opacity">Quiénes somos</a>
+        <a href="confidencialidad.html" class="hover:opacity-75 transition-opacity">Confidencialidad</a>
+        <a href="contacto.html" class="hover:opacity-75 transition-opacity">Contacto</a>
+      </nav>
+
+      <!-- Botón de acción alineado a la derecha extrema -->
+      <div class="flex items-center shrink-0">
+        <a href="contacto.html" class="px-4 py-2 bg-idblack text-idyellow font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-white hover:text-idblack transition-all">
+          Auditar 50 Filas
+        </a>
+      </div>
+    </div>
+  </header><section id="escenarios" class="scroll-mt-20 bg-idwhite py-20 lg:py-28 border-b border-idborder">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Encabezado de sección numerada -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4">
+            <span class="bg-idyellow px-2 py-0.5 tabular-nums">01</span>
+            <span>Alcance de auditoría y escenarios de riesgo</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-idblack leading-[1.12]">
+            Qué auditamos en tus bases de datos y dónde nacen las fugas silenciosas.
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:pt-8">
+          <p class="text-sm text-idmuted leading-relaxed">
+            Auditamos la calidad estructural de tus tablas y el cruce efectivo entre tus fuentes operativas, fiscales y financieras: ERP (Dynamics, SAP, Aspel, Microsip), SAT CFDI 4.0, bancos y almacén.
+          </p>
+        </div>
+      </div>
+
+      <!-- Métrica de referencia editorial (sin tarjeta pastel) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-idborder bg-idgray">
+        <div class="lg:col-span-4 p-7 sm:p-9 border-b lg:border-b-0 lg:border-r border-idborder">
+          <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-idmuted">Referencia de industria</div>
+          <div class="text-4xl sm:text-5xl font-extrabold text-idblack tabular-nums mt-2 tracking-tight">
+            1.5%<span class="text-idmuted font-normal mx-1">&ndash;</span>3.5%
+          </div>
+          <div class="w-12 h-1 bg-idyellow mt-3"></div>
+        </div>
+        <div class="lg:col-span-5 p-7 sm:p-9 flex items-center border-b lg:border-b-0 lg:border-r border-idborder">
+          <p class="text-sm sm:text-base text-idblack leading-relaxed">
+            <strong class="font-extrabold">Fuga oculta promedio sobre la facturación total</strong> ocasionada por registros huérfanos, duplicidad, errores de conciliación manual y desfases entre sistemas que no conversan entre sí.
+          </p>
+        </div>
+        <div class="lg:col-span-3 p-7 sm:p-9 flex items-center lg:justify-end">
+          <a href="que-hacemos.html#simulador" class="w-full lg:w-auto px-5 py-3.5 bg-idblack text-idyellow font-extrabold text-xs uppercase tracking-[0.14em] text-center hover:bg-idyellow hover:text-idblack border border-idblack transition-colors">
+            Estimar mi exposición &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Subbloque 1A: Tabla editorial de las 5 dimensiones de auditoría -->
+      <div class="mt-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] font-semibold text-idmuted">Criterios de revisión</div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-idblack mt-1">
+              Cinco frentes de auditoría de bases de datos
+            </h3>
+          </div>
+          <span class="text-xs text-idmuted font-semibold uppercase tracking-wider">Revisión estructural + cruce multi-fuente</span>
+        </div>
+
+        <div class="border-t-2 border-idblack border-b border-idblack overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-idborder bg-idgray text-[11px] uppercase tracking-[0.14em] text-idmuted font-semibold">
+                <th class="py-3.5 px-4 w-16">Clave</th>
+                <th class="py-3.5 px-4 w-56">Dimensión auditada</th>
+                <th class="py-3.5 px-4">Qué validamos en tus tablas y registros</th>
+                <th class="py-3.5 px-4 w-64">Riesgo que previene</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-idborder text-xs sm:text-sm">
+              <tr>
+                <td class="py-4 px-4 font-extrabold text-idblack tabular-nums">A.01</td>
+                <td class="py-4 px-4 font-extrabold text-idblack">Integridad de datos</td>
+                <td class="py-4 px-4 text-idmuted">Campos críticos nulos, claves rotas, montos alterados, impuestos mal calculados y registros huérfanos entre catálogos maestros y movimientos.</td>
+                <td class="py-4 px-4 font-semibold text-idblack">Estados financieros incompletos o distorsionados.</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-extrabold text-idblack tabular-nums">A.02</td>
+                <td class="py-4 px-4 font-extrabold text-idblack">Duplicados</td>
+                <td class="py-4 px-4 text-idmuted">Detección exacta y difusa de facturas, proveedores, SKUs, clientes y pagos repetidos con variaciones de RFC, folio o razón social.</td>
+                <td class="py-4 px-4 font-semibold text-idblack">Doble pago a proveedores y ventas infladas.</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-extrabold text-idblack tabular-nums">A.03</td>
+                <td class="py-4 px-4 font-extrabold text-idblack">Consistencia</td>
+                <td class="py-4 px-4 text-idmuted">Reglas de negocio, tipos de cambio, fechas contables vs. fiscales, estatus de cancelación y concordancia entre pólizas y auxiliares.</td>
+                <td class="py-4 px-4 font-semibold text-idblack">Diferencias contables y contingencias ante el SAT.</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-extrabold text-idblack tabular-nums">A.04</td>
+                <td class="py-4 px-4 font-extrabold text-idblack">Trazabilidad</td>
+                <td class="py-4 px-4 text-idmuted">Cadena verificable desde la orden de compra o salida de almacén hasta el CFDI timbrado, la póliza y el flujo efectivo en banco.</td>
+                <td class="py-4 px-4 font-semibold text-idblack">Mermas sin responsable y auditorías sin soporte.</td>
+              </tr>
+              <tr class="bg-idgray/60">
+                <td class="py-4 px-4 font-extrabold text-idblack tabular-nums border-l-4 border-idyellow">A.05</td>
+                <td class="py-4 px-4 font-extrabold text-idblack">Conciliación ERP / SAT / Banco / Inventario</td>
+                <td class="py-4 px-4 text-idmuted">Cruce masivo y automatizado de UUID del SAT 4.0, movimientos bancarios SPEI, existencias WMS y registros del ERP central.</td>
+                <td class="py-4 px-4 font-semibold text-idblack">Fugas silenciosas de caja, cartera e inventario fantasma.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subbloque 1B: 3 Escenarios de Riesgo en retícula editorial de 1px -->
+      <div class="mt-16">
+        <div class="mb-6">
+          <div class="text-xs uppercase tracking-[0.16em] font-semibold text-idmuted">Casuística documentada</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-idblack mt-1">
+            Escenarios de riesgo: lo que nuestro motor detecta en tus datos
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 border border-idblack divide-y lg:divide-y-0 lg:divide-x divide-idblack">
+
+          <!-- Escenario 01 -->
+          <article class="p-7 sm:p-8 flex flex-col justify-between bg-idwhite">
+            <div>
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-idborder text-xs">
+                <span class="font-extrabold uppercase tracking-widest text-idblack tabular-nums">Escenario 01</span>
+                <span class="font-semibold uppercase tracking-wider text-idmuted">SAT CFDI 4.0</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-idblack leading-snug mb-6">
+                El desfase del Buzón Tributario (el cliente fantasma)
+              </h4>
+
+              <div class="space-y-5 text-xs sm:text-sm leading-relaxed">
+                <div>
+                  <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idmuted mb-1">El problema</div>
+                  <p class="text-idblack">
+                    El equipo de cobranza persigue facturas que en su ERP aparecen como vigentes y por cobrar.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-idborder">
+                  <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-1">Lo que descubre el motor</div>
+                  <p class="text-idmuted">
+                    Al cruzar el UUID masivamente contra el SAT, detectamos que el cliente canceló el CFDI válidamente, pero nadie en administración recibió registro ni actualizó el ERP.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-idblack pl-3 border-l-4 border-l-idyellow">
+              <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idmuted">Impacto financiero</div>
+              <p class="text-xs font-semibold text-idblack mt-1 leading-relaxed">
+                Pago de impuestos sobre ingresos inexistentes y un balance general inflado artificialmente.
+              </p>
+            </div>
+          </article>
+
+          <!-- Escenario 02 -->
+          <article class="p-7 sm:p-8 flex flex-col justify-between bg-idwhite">
+            <div>
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-idborder text-xs">
+                <span class="font-extrabold uppercase tracking-widest text-idblack tabular-nums">Escenario 02</span>
+                <span class="font-semibold uppercase tracking-wider text-idmuted">SPEI y bancos</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-idblack leading-snug mb-6">
+                La ceguera de comisiones y dispersiones bancarias
+              </h4>
+
+              <div class="space-y-5 text-xs sm:text-sm leading-relaxed">
+                <div>
+                  <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idmuted mb-1">El problema</div>
+                  <p class="text-idblack">
+                    Con miles de dispersiones y pagos semanales vía SPEI, las comisiones, retenciones y rechazos tardan días en conciliarse manualmente en hojas de cálculo.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-idborder">
+                  <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-1">Lo que descubre el motor</div>
+                  <p class="text-idmuted">
+                    Al automatizar la lectura de estados de cuenta contra la cartera contable, identificamos líneas de fuga en comisiones no registradas y cargos duplicados que descuadran el flujo de caja diario.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-idblack pl-3 border-l-4 border-l-idyellow">
+              <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idmuted">Resultado en sistema</div>
+              <p class="text-xs font-semibold text-idblack mt-1 leading-relaxed">
+                Conciliación multicuenta inmediata con trazabilidad exacta por referencia bancaria.
+              </p>
+            </div>
+          </article>
+
+          <!-- Escenario 03 -->
+          <article class="p-7 sm:p-8 flex flex-col justify-between bg-idwhite">
+            <div>
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-idborder text-xs">
+                <span class="font-extrabold uppercase tracking-widest text-idblack tabular-nums">Escenario 03</span>
+                <span class="font-semibold uppercase tracking-wider text-idmuted">WMS y almacén</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-idblack leading-snug mb-6">
+                Inventario físico vs. remisiones sin timbrar
+              </h4>
+
+              <div class="space-y-5 text-xs sm:text-sm leading-relaxed">
+                <div>
+                  <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idmuted mb-1">El problema</div>
+                  <p class="text-idblack">
+                    El almacén reporta piezas en físico que ya no existen, o viceversa, debido a devoluciones o notas de crédito no sincronizadas entre el WMS y el ERP central.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-idborder">
+                  <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idblack mb-1">Lo que descubre el motor</div>
+                  <p class="text-idmuted">
+                    Un cuadre ciego entre salidas de almacén, kardex teórico y facturas timbradas, revelando el lote y momento exacto donde se perdió la trazabilidad del producto.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-idblack pl-3 border-l-4 border-l-idyellow">
+              <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-idmuted">Resultado en sistema</div>
+              <p class="text-xs font-semibold text-idblack mt-1 leading-relaxed">
+                Trazabilidad recuperada al 100% entre bodega, kardex y facturación.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- SECCIÓN 02: GRÁFICAS DE IMPACTO Y DESGLOSE CUANTITATIVO  -->
+  <!-- ======================================================== -->
+  <section id="graficas" class="scroll-mt-20 bg-idgray py-20 lg:py-28 border-b border-idborder">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Encabezado de sección numerada -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4">
+            <span class="bg-idyellow px-2 py-0.5 tabular-nums">02</span>
+            <span>Evidencia cuantitativa</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-idblack leading-[1.12]">
+            El costo real de decidir sobre bases de datos descuadradas.
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:pt-8">
+          <p class="text-sm text-idmuted leading-relaxed">
+            Selecciona un perfil operativo para observar la acumulación mensual de discrepancias no conciliadas frente al margen recuperado mediante auditoría sistemática.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra editorial de selector de perfil -->
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="text-xs font-extrabold uppercase tracking-[0.15em] text-idblack">
+          Perfil operativo analizado:
+        </div>
+        <div class="inline-flex flex-wrap border border-idblack bg-idwhite">
+          <button onclick="changeIndustry('mayorista')" id="btn-ind-mayorista" class="px-5 py-2.5 bg-idblack text-idyellow font-extrabold text-xs uppercase tracking-wider transition-colors">
+            Empresa Mayorista
+          </button>
+          <button onclick="changeIndustry('financiera')" id="btn-ind-financiera" class="px-5 py-2.5 bg-idwhite text-idblack font-semibold text-xs uppercase tracking-wider border-l border-idblack hover:bg-idgray transition-colors">
+            Financiera / SOFOM
+          </button>
+          <button onclick="changeIndustry('distribucion')" id="btn-ind-distribucion" class="px-5 py-2.5 bg-idwhite text-idblack font-semibold text-xs uppercase tracking-wider border-l border-idblack hover:bg-idgray transition-colors">
+            Distribución Retail
+          </button>
+        </div>
+      </div>
+
+      <!-- Tira de KPIs numéricos grandes (reemplaza cards) -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 border border-idblack bg-idwhite divide-y md:divide-y-0 md:divide-x divide-idblack">
+        <div class="p-6 sm:p-7">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-idmuted">Fuga anual proyectada sin auditar</div>
+          <div id="stat-fuga-anual" class="text-3xl sm:text-4xl font-extrabold text-idblack tabular-nums mt-2">$2,100,000 MXN</div>
+          <div class="text-xs text-idmuted mt-1">Acumulado a 12 meses por inconsistencias</div>
+        </div>
+        <div class="p-6 sm:p-7 border-t-0 md:border-t-0">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-idmuted">Margen protegido con Iddenox</div>
+          <div id="stat-ahorro-anual" class="text-3xl sm:text-4xl font-extrabold text-idblack tabular-nums mt-2">$1,890,000 MXN</div>
+          <div class="w-14 h-1 bg-idyellow mt-2"></div>
+        </div>
+        <div class="p-6 sm:p-7 bg-idblack text-idwhite">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">Tasa de recuperación documentada</div>
+          <div id="stat-recuperacion" class="text-3xl sm:text-4xl font-extrabold text-idyellow tabular-nums mt-2">90.0%</div>
+          <div class="text-xs text-white/70 mt-1">Sobre discrepancias trazables en el ejercicio</div>
+        </div>
+      </div>
+
+      <!-- Grid de 2 visualizaciones planas (negro y amarillo sobre blanco) -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Gráfica 1: Serie temporal plana (líneas/áreas negro y amarillo, sin marcadores redondos) -->
+        <div class="lg:col-span-7 border border-idblack bg-idwhite p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-6 border-b border-idborder">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-idblack uppercase tracking-wide" id="chart1-title">
+                  Pérdida acumulada vs. margen protegido (12 meses)
+                </h3>
+                <p class="text-xs text-idmuted mt-0.5">Cifras en miles de pesos mexicanos (MXN) &middot; Proyección anualizada</p>
+              </div>
+              <div class="flex items-center gap-4 text-[11px] font-semibold text-idblack">
+                <span class="inline-flex items-center gap-2">
+                  <span class="inline-block w-4 h-0.5 bg-idblack"></span>
+                  <span>Sin conciliar</span>
+                </span>
+                <span class="inline-flex items-center gap-2">
+                  <span class="inline-block w-4 h-1 bg-idyellow border border-idblack/20"></span>
+                  <span>Con Iddenox</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="h-72 sm:h-80 w-full relative">
+              <canvas id="chartFugaTimeline"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-idborder text-[11px] text-idmuted flex items-center justify-between">
+            <span>Fuente: Benchmark interno Iddenox en auditorías ERP + SAT 4.0 + Bancos.</span>
+            <span class="font-semibold text-idblack uppercase">Base 12 meses</span>
+          </div>
+        </div>
+
+        <!-- Gráfica 2: Barras planas + tabla de participación (sin bolitas ni chips) -->
+        <div class="lg:col-span-5 border border-idblack bg-idwhite p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="pb-4 mb-6 border-b border-idborder">
+              <h3 class="text-sm sm:text-base font-extrabold text-idblack uppercase tracking-wide">
+                Distribución de hallazgos críticos
+              </h3>
+              <p class="text-xs text-idmuted mt-0.5">Participación porcentual por origen de discrepancia</p>
+            </div>
+
+            <div class="h-52 w-full relative">
+              <canvas id="chartDiscrepancias"></canvas>
+            </div>
+
+            <!-- Tabla editorial limpia en lugar de bolitas de colores -->
+            <table class="w-full text-left border-collapse mt-6 border-t border-idblack">
+              <thead>
+                <tr class="border-b border-idborder text-[11px] uppercase tracking-wider text-idmuted font-semibold">
+                  <th class="py-2.5 pr-2">Tipo de discrepancia</th>
+                  <th class="py-2.5 text-right w-16">%</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-idborder text-xs">
+                <tr>
+                  <td class="py-2.5 pr-2 font-semibold text-idblack">Facturas SAT canceladas sin registro</td>
+                  <td id="disc-pct-0" class="py-2.5 text-right font-extrabold text-idblack tabular-nums">42%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-semibold text-idblack">Salidas de almacén sin facturar</td>
+                  <td id="disc-pct-1" class="py-2.5 text-right font-extrabold text-idblack tabular-nums">28%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-semibold text-idblack">Comisiones y retenciones bancarias</td>
+                  <td id="disc-pct-2" class="py-2.5 text-right font-extrabold text-idblack tabular-nums">18%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2 font-semibold text-idblack">Pagos duplicados a proveedores</td>
+                  <td id="disc-pct-3" class="py-2.5 text-right font-extrabold text-idblack tabular-nums">12%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- SECCIÓN 03: CÓMO FUNCIONA EL MOTOR DE AUDITORÍA          -->
+  <!-- ======================================================== -->
+  <section id="motor" class="scroll-mt-20 bg-idwhite py-20 lg:py-28 border-b border-idborder">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Encabezado de sección numerada -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4">
+            <span class="bg-idyellow px-2 py-0.5 tabular-nums">03</span>
+            <span>Arquitectura del motor de auditoría</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-idblack leading-[1.12]">
+            Cómo opera el motor sobre tus bases actuales sin intervenir tu ERP.
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:pt-8">
+          <p class="text-sm text-idmuted leading-relaxed">
+            No necesitas migrar de plataforma ni ampliar la plantilla contable. Nuestro motor ingesta extractos o vistas de solo lectura, aplica reglas determinísticas y emite un dictamen auditable en minutos.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Módulos técnicos en retícula de 1px -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-idblack divide-y md:divide-y-0 md:divide-x divide-idblack">
+
+        <!-- Módulo 01 -->
+        <div class="p-7 flex flex-col justify-between bg-idwhite">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-idborder">
+              <span class="text-2xl font-extrabold text-idblack tabular-nums">01</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-idmuted">Tesorería</span>
+            </div>
+            <h3 class="text-base font-extrabold text-idblack uppercase tracking-wide mb-3">
+              Conciliación bancaria diaria
+            </h3>
+            <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+              Cruce automatizado de estados de cuenta (BBVA, Banorte, Santander y pasarelas) contra pólizas contables, cobranza aplicada y dispersiones SPEI.
+            </p>
+          </div>
+          <div class="mt-7 pt-4 border-t border-idborder text-xs font-semibold text-idblack pl-2.5 border-l-2 border-l-idyellow">
+            Detección de comisiones fantasma y abonos sin identificar
+          </div>
+        </div>
+
+        <!-- Módulo 02 -->
+        <div class="p-7 flex flex-col justify-between bg-idwhite">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-idborder">
+              <span class="text-2xl font-extrabold text-idblack tabular-nums">02</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-idmuted">Fiscal</span>
+            </div>
+            <h3 class="text-base font-extrabold text-idblack uppercase tracking-wide mb-3">
+              Auditoría SAT CFDI 4.0
+            </h3>
+            <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+              Validación exhaustiva de XML emitidos y recibidos del repositorio SAT contra las ventas, compras y complementos registrados en tu ERP.
+            </p>
+          </div>
+          <div class="mt-7 pt-4 border-t border-idborder text-xs font-semibold text-idblack pl-2.5 border-l-2 border-l-idyellow">
+            Alerta de cancelaciones sin aviso y UUID duplicados
+          </div>
+        </div>
+
+        <!-- Módulo 03 -->
+        <div class="p-7 flex flex-col justify-between bg-idwhite">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-idborder">
+              <span class="text-2xl font-extrabold text-idblack tabular-nums">03</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-idmuted">Operación</span>
+            </div>
+            <h3 class="text-base font-extrabold text-idblack uppercase tracking-wide mb-3">
+              Kardex vs. almacén físico
+            </h3>
+            <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+              Contraste entre órdenes de entrega de bodega (WMS), existencias teóricas del ERP, notas de crédito y facturas efectivamente timbradas.
+            </p>
+          </div>
+          <div class="mt-7 pt-4 border-t border-idborder text-xs font-semibold text-idblack pl-2.5 border-l-2 border-l-idyellow">
+            Eliminación de inventario fantasma y mermas ocultas
+          </div>
+        </div>
+
+        <!-- Módulo 04 -->
+        <div class="p-7 flex flex-col justify-between bg-idwhite">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-idborder">
+              <span class="text-2xl font-extrabold text-idblack tabular-nums">04</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-idmuted">Gobierno</span>
+            </div>
+            <h3 class="text-base font-extrabold text-idblack uppercase tracking-wide mb-3">
+              Dictamen para Dirección
+            </h3>
+            <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+              Reporte ejecutivo semanal dirigido a Dirección Financiera y Contraloría con monto exacto en pesos, folio origen y responsable de corrección.
+            </p>
+          </div>
+          <div class="mt-7 pt-4 border-t border-idborder text-xs font-semibold text-idblack pl-2.5 border-l-2 border-l-idyellow">
+            Trazabilidad por registro y saldo protegido
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Matriz editorial de compatibilidad técnica -->
+      <div class="mt-12 border-t-2 border-idblack border-b border-idborder bg-idgray">
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-idborder">
+          <div class="lg:col-span-3 p-6">
+            <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idblack">Fuentes compatibles</div>
+            <p class="text-xs text-idmuted mt-1.5 leading-relaxed">
+              Conexión directa o ingesta por extractos sin modificar tus tablas productivas.
+            </p>
+          </div>
+          <div class="lg:col-span-9 p-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-idmuted mb-2">ERPs y contabilidad</div>
+              <div class="font-extrabold text-idblack leading-relaxed">
+                Microsoft Dynamics &middot; SAP Business One &middot; Aspel SAE &middot; Microsip &middot; Intelisis
+              </div>
+            </div>
+            <div class="sm:border-l sm:border-idborder sm:pl-6">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-idmuted mb-2">Fiscal y bancario</div>
+              <div class="font-extrabold text-idblack leading-relaxed">
+                CFDI 4.0 XML &middot; Estados de cuenta BBVA, Banorte, Santander &middot; Pasarelas SPEI
+              </div>
+            </div>
+            <div class="sm:border-l sm:border-idborder sm:pl-6">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-idmuted mb-2">Bases y archivos</div>
+              <div class="font-extrabold text-idblack leading-relaxed">
+                SQL Server / PostgreSQL (solo lectura) &middot; CSV &middot; Excel &middot; WMS
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- SECCIÓN 04: SIMULADOR DE FUGAS & EXPOSICIÓN ANUAL        -->
+  <!-- ======================================================== -->
+  <section id="simulador" class="scroll-mt-20 bg-idgray py-20 lg:py-28 border-b border-idborder">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Encabezado de sección numerada -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4">
+            <span class="bg-idyellow px-2 py-0.5 tabular-nums">04</span>
+            <span>Simulador financiero</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-idblack leading-[1.12]">
+            Estima cuánto pierde tu empresa al año por datos inconsistentes.
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:pt-8">
+          <p class="text-sm text-idmuted leading-relaxed">
+            Ajusta tu facturación mensual y la tasa de discrepancia esperada para proyectar la exposición anual oculta en cartera, impuestos e inventario.
+          </p>
+        </div>
+      </div>
+
+      <!-- Hoja de cálculo editorial -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 border border-idblack bg-idwhite">
+
+        <!-- Controles del simulador -->
+        <div class="lg:col-span-7 p-7 sm:p-10 space-y-10 border-b lg:border-b-0 lg:border-r border-idblack">
+
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <label for="slider-facturacion" class="text-xs font-extrabold uppercase tracking-[0.14em] text-idblack">
+                Facturación mensual estimada
+              </label>
+              <span id="label-facturacion" class="text-2xl sm:text-3xl font-extrabold text-idblack tabular-nums">
+                $5,000,000 MXN
+              </span>
+            </div>
+            <input id="slider-facturacion" type="range" min="1000000" max="40000000" step="500000" value="5000000">
+            <div class="flex justify-between text-[11px] text-idmuted font-semibold mt-3 tabular-nums">
+              <span>$1M MXN</span>
+              <span>$20M MXN</span>
+              <span>$40M+ MXN</span>
+            </div>
+          </div>
+
+          <div class="pt-8 border-t border-idborder">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <label for="slider-tasa" class="text-xs font-extrabold uppercase tracking-[0.14em] text-idblack">
+                Tasa estimada de discrepancia
+              </label>
+              <span id="label-tasa" class="text-2xl sm:text-3xl font-extrabold text-idblack tabular-nums px-2.5 py-0.5 bg-idyellow">
+                2.5%
+              </span>
+            </div>
+            <input id="slider-tasa" type="range" min="1.0" max="5.0" step="0.5" value="2.5">
+            <div class="flex justify-between text-[11px] text-idmuted font-semibold mt-3">
+              <span>1.0% (Mínima)</span>
+              <span>2.5% (Promedio en la industria)</span>
+              <span>5.0% (Descontrol severo)</span>
+            </div>
+          </div>
+
+          <p class="pt-6 border-t border-idborder text-xs text-idmuted leading-relaxed">
+            * Nota metodológica: calculado sobre la facturación anualizada (12 meses) con base en el rango observado en empresas medianas y grandes donde mermas no conciliadas, CFDI cancelados y notas de crédito huérfanas representan entre 1.5% y 3.5% del flujo total.
+          </p>
+        </div>
+
+        <!-- Panel de resultado editorial -->
+        <div class="lg:col-span-5 bg-idblack text-idwhite p-7 sm:p-10 flex flex-col justify-between border-t-4 lg:border-t-0 lg:border-l-4 border-idyellow">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.18em] text-white/70 font-semibold">
+              Fuga anual oculta estimada
+            </div>
+            <div id="resultado-fuga" class="text-4xl sm:text-5xl font-extrabold text-idyellow tabular-nums mt-4 tracking-tight leading-none">
+              $1,500,000 MXN
+            </div>
+            <p class="text-xs sm:text-sm text-white/75 leading-relaxed mt-5">
+              Recursos que se diluyen anualmente entre pedidos cancelados sin baja contable, inventario no aclarado, pagos duplicados y comisiones bancarias omitidas.
+            </p>
+          </div>
+
+          <div class="mt-10 pt-7 border-t border-white/15">
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.16em] text-idyellow font-semibold">Retorno estimado</div>
+                <div class="text-3xl font-extrabold text-idwhite tabular-nums mt-1">&gt; 10x ROI</div>
+              </div>
+              <a href="contacto.html" class="px-4 py-2.5 bg-idyellow text-idblack font-extrabold text-xs uppercase tracking-wider hover:bg-idwhite transition-colors shrink-0">
+                Auditar 50 filas
+              </a>
+            </div>
+            <p class="text-xs text-white/65 mt-3 leading-relaxed">
+              La auditoría se amortiza al recuperar las primeras discrepancias documentadas durante el primer mes.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- SECCIÓN 05: CONFIDENCIALIDAD Y MANEJO DE DATOS           -->
+  <!-- ======================================================== -->
+  <footer class="bg-idblack text-idwhite py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800 items-center">
+        
+        <!-- Logo en Footer -->
+        <div class="md:col-span-6 flex items-center space-x-3">
+          <img src="logo_yellow_clean.png" alt="Iddenox Logo" class="h-10 w-auto object-contain">
+          <div>
+            <span class="text-2xl font-black tracking-tight text-white leading-none">Iddenox</span>
+            <p class="text-xs text-slate-400 mt-1">Conciliación Operativa & Automatización de Bases de Datos</p>
+          </div>
+        </div>
+
+        <!-- Contacto Directo Oficial -->
+        <div class="md:col-span-6 flex flex-col md:items-end space-y-1 text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="text-idyellow font-bold">Contacto Corporativo:</span>
+            <a href="mailto:contacto@iddenox.com" class="text-white hover:text-idyellow transition-colors font-bold underline underline-offset-2">
+              contacto@iddenox.com
+            </a>
+          </div>
+          <div class="text-slate-400">
+            Ciudad de México, México &bull; Cobertura Nacional
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright y Leyenda Legal -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          &copy; 2026 Iddenox. Todos los derechos reservados.
+        </div>
+        <div class="flex items-center space-x-6">
+          <span>Confidencialidad Garantizada</span>
+          <span>&bull;</span>
+          <span>Cumplimiento LFPDPPP</span>
+          <span>&bull;</span>
+          <a href="confidencialidad.html" class="hover:text-white">Términos de Servicio</a>
+        </div>
+      </div>
+
+    </div>
+  </footer><script>
+    const industryData = {
+      mayorista: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        fuga: [150, 310, 490, 680, 890, 1120, 1340, 1550, 1720, 1890, 2010, 2100],
+        ahorro: [140, 295, 460, 640, 830, 1040, 1230, 1420, 1580, 1710, 1810, 1890],
+        fugaTotal: '$2,100,000 MXN',
+        ahorroTotal: '$1,890,000 MXN',
+        recuperacion: '90.0%',
+        discrepancias: [42, 28, 18, 12]
+      },
+      financiera: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        fuga: [80, 165, 255, 345, 435, 520, 610, 700, 785, 870, 955, 1040],
+        ahorro: [75, 155, 240, 325, 410, 490, 575, 660, 740, 820, 900, 980],
+        fugaTotal: '$1,040,000 MXN',
+        ahorroTotal: '$980,000 MXN',
+        recuperacion: '94.2%',
+        discrepancias: [22, 14, 52, 12]
+      },
+      distribucion: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        fuga: [220, 450, 690, 940, 1210, 1480, 1750, 2030, 2310, 2600, 2880, 3150],
+        ahorro: [205, 420, 640, 875, 1120, 1370, 1620, 1880, 2140, 2410, 2670, 2920],
+        fugaTotal: '$3,150,000 MXN',
+        ahorroTotal: '$2,920,000 MXN',
+        recuperacion: '92.7%',
+        discrepancias: [35, 45, 12, 8]
+      }
+    };
+
+    let currentIndustry = 'mayorista';
+    let chartTimelineInstance = null;
+    let chartDiscrepanciasInstance = null;
+
+    function initCharts() {
+      const ctx1 = document.getElementById('chartFugaTimeline').getContext('2d');
+      chartTimelineInstance = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: industryData.mayorista.labels,
+          datasets: [
+            {
+              label: 'Pérdida acumulada sin conciliar ($k)',
+              data: industryData.mayorista.fuga,
+              borderColor: '#0C0E12',
+              backgroundColor: 'rgba(12, 14, 18, 0.06)',
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              pointStyle: 'rect',
+              pointBackgroundColor: '#0C0E12',
+              pointBorderWidth: 0,
+              tension: 0,
+              fill: true
+            },
+            {
+              label: 'Margen protegido con Iddenox ($k)',
+              data: industryData.mayorista.ahorro,
+              borderColor: '#F4D036',
+              backgroundColor: 'rgba(244, 208, 54, 0.28)',
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              pointStyle: 'rect',
+              pointBackgroundColor: '#F4D036',
+              pointBorderColor: '#0C0E12',
+              pointBorderWidth: 1,
+              tension: 0,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          animation: { duration: 250 },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0C0E12',
+              titleFont: { family: 'Poppins', size: 11, weight: '600' },
+              bodyFont: { family: 'Poppins', size: 11 },
+              padding: 10,
+              cornerRadius: 0,
+              displayColors: false
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: '#0C0E12' },
+              ticks: { font: { family: 'Poppins', size: 11 }, color: '#525866' }
+            },
+            y: {
+              grid: { color: '#E5E7EB' },
+              border: { display: false },
+              ticks: {
+                font: { family: 'Poppins', size: 11 },
+                color: '#525866',
+                callback: function(value) { return '$' + value + 'k'; }
+              }
+            }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('chartDiscrepancias').getContext('2d');
+      chartDiscrepanciasInstance = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['SAT 4.0', 'Almacén', 'Bancos', 'Pagos'],
+          datasets: [{
+            label: '% del total detectado',
+            data: industryData.mayorista.discrepancias,
+            backgroundColor: [
+              '#0C0E12',
+              '#F4D036',
+              '#525866',
+              '#D9DDE2'
+            ],
+            borderColor: '#0C0E12',
+            borderWidth: 1,
+            borderRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 250 },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0C0E12',
+              titleFont: { family: 'Poppins', size: 11, weight: '600' },
+              bodyFont: { family: 'Poppins', size: 11 },
+              padding: 8,
+              cornerRadius: 0,
+              displayColors: false,
+              callbacks: {
+                label: function(context) { return context.parsed.y + '% del total de discrepancias'; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: '#0C0E12' },
+              ticks: { font: { family: 'Poppins', size: 11, weight: '600' }, color: '#0C0E12' }
+            },
+            y: {
+              max: 60,
+              grid: { color: '#E5E7EB' },
+              border: { display: false },
+              ticks: {
+                font: { family: 'Poppins', size: 11 },
+                color: '#525866',
+                callback: function(v) { return v + '%'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function changeIndustry(type) {
+      currentIndustry = type;
+      const data = industryData[type];
+
+      const buttons = ['mayorista', 'financiera', 'distribucion'];
+      buttons.forEach((b, idx) => {
+        const btn = document.getElementById('btn-ind-' + b);
+        const borderLeft = idx > 0 ? ' border-l border-idblack' : '';
+        if (b === type) {
+          btn.className = 'px-5 py-2.5 bg-idblack text-idyellow font-extrabold text-xs uppercase tracking-wider transition-colors' + borderLeft;
+        } else {
+          btn.className = 'px-5 py-2.5 bg-idwhite text-idblack font-semibold text-xs uppercase tracking-wider hover:bg-idgray transition-colors' + borderLeft;
+        }
+      });
+
+      chartTimelineInstance.data.datasets[0].data = data.fuga;
+      chartTimelineInstance.data.datasets[1].data = data.ahorro;
+      chartTimelineInstance.update();
+
+      chartDiscrepanciasInstance.data.datasets[0].data = data.discrepancias;
+      chartDiscrepanciasInstance.update();
+
+      document.getElementById('stat-fuga-anual').textContent = data.fugaTotal;
+      document.getElementById('stat-ahorro-anual').textContent = data.ahorroTotal;
+      document.getElementById('stat-recuperacion').textContent = data.recuperacion;
+
+      data.discrepancias.forEach((val, idx) => {
+        const cell = document.getElementById('disc-pct-' + idx);
+        if (cell) cell.textContent = val + '%';
+      });
+    }
+
+    // Simulador de Fugas
+    const sliderFact = document.getElementById('slider-facturacion');
+    const sliderTasa = document.getElementById('slider-tasa');
+    const labelFact = document.getElementById('label-facturacion');
+    const labelTasa = document.getElementById('label-tasa');
+    const resultadoFuga = document.getElementById('resultado-fuga');
+
+    function updateCalculator() {
+      const factMensual = parseFloat(sliderFact.value);
+      const tasa = parseFloat(sliderTasa.value);
+
+      labelFact.textContent = '$' + factMensual.toLocaleString('es-MX') + ' MXN';
+      labelTasa.textContent = tasa.toFixed(1) + '%';
+
+      const fugaAnual = (factMensual * 12) * (tasa / 100);
+      resultadoFuga.textContent = '$' + Math.round(fugaAnual).toLocaleString('es-MX') + ' MXN';
+    }
+
+    sliderFact.addEventListener('input', updateCalculator);
+    sliderTasa.addEventListener('input', updateCalculator);
+    updateCalculator();
+
+    // Formulario de Contacto
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('form-nombre').value;
+      const empresa = document.getElementById('form-empresa').value;
+      const correo = document.getElementById('form-correo').value;
+      const erp = document.getElementById('form-erp').value;
+      const mensaje = document.getElementById('form-mensaje').value;
+
+      const subject = encodeURIComponent(`Solicitud de Auditoría Piloto (50 Filas) - ${empresa}`);
+      const body = encodeURIComponent(
+        `Solicitud de Diagnóstico Forense Iddenox\n\n` +
+        `Nombre y Cargo: ${nombre}\n` +
+        `Empresa: ${empresa}\n` +
+        `Correo: ${correo}\n` +
+        `Sistema/ERP actual: ${erp}\n` +
+        `Punto de dolor: ${mensaje}\n\n` +
+        `Favor de indicar el procedimiento seguro para el envío de la muestra anonimizada bajo acuerdo NDA.`
+      );
+
+      window.location.href = `mailto:contacto@iddenox.com?subject=${subject}&body=${body}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', initCharts);
+  </script>
+</body>
+</html>

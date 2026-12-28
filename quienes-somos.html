@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiénes somos | Iddenox</title>
+  <link rel="icon" type="image/png" href="logo_yellow_clean.png">
+  <meta name="description" content="Iddenox es una consultoría mexicana de auditoría de bases de datos y conciliación operativa.">
+
+  <!-- Google Fonts: Poppins (400, 600, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            idyellow: '#F4D036',
+            idblack: '#0C0E12',
+            idwhite: '#FFFFFF',
+            idgray: '#F5F6F7',
+            idborder: '#D9DDE2',
+            idmuted: '#525866',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0C0E12;
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    *, *::before, *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      background-image: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controles deslizantes editoriales: línea fina y selector cuadrado */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: #0C0E12;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="selection:bg-idblack selection:text-idyellow font-sans"><header class="w-full bg-idyellow border-b border-black/10 sticky top-0 z-50">
+    <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Logo Iddenox sobre Amarillo (Alineado a la izquierda) -->
+      <a href="index.html" class="flex items-center space-x-3 group shrink-0">
+        <img src="logo_white_clean.png" alt="Iddenox Logo" class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-none">
+          Iddenox
+        </span>
+      </a>
+
+      <!-- Navegación central amplia con espacio desahogado -->
+            <nav class="hidden lg:flex items-center space-x-6 text-xs uppercase font-bold tracking-wider text-idblack">
+        <a href="index.html" class="hover:opacity-75 transition-opacity">Inicio</a>
+        <a href="que-hacemos.html" class="hover:opacity-75 transition-opacity">Qué hacemos</a>
+        <a href="planes.html" class="hover:opacity-75 transition-opacity">Planes</a>
+        <a href="quienes-somos.html" class="hover:opacity-75 transition-opacity">Quiénes somos</a>
+        <a href="confidencialidad.html" class="hover:opacity-75 transition-opacity">Confidencialidad</a>
+        <a href="contacto.html" class="hover:opacity-75 transition-opacity">Contacto</a>
+      </nav>
+
+      <!-- Botón de acción alineado a la derecha extrema -->
+      <div class="flex items-center shrink-0">
+        <a href="contacto.html" class="px-4 py-2 bg-idblack text-idyellow font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-white hover:text-idblack transition-all">
+          Auditar 50 Filas
+        </a>
+      </div>
+    </div>
+  </header>
+<section class="bg-idwhite py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4"><span class="bg-idyellow px-2 py-0.5">Quiénes somos</span></div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-idblack leading-[1.08]">Auditoría de datos con criterio de contraloría.</h1>
+      </div>
+      <div class="lg:col-span-4 lg:pt-8"><p class="text-sm text-idmuted leading-relaxed">Iddenox es una consultoría mexicana enfocada en auditoría de bases de datos y conciliación operativa. Ayudamos a empresas a confiar en sus cifras antes de decidir.</p></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 py-10 border-b border-idborder">
+      <div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-idblack">Qué hacemos</h2>
+        <p class="text-sm text-idmuted leading-relaxed mt-3">Revisamos integridad, duplicados, consistencia, trazabilidad y conciliación entre ERP, SAT, bancos e inventario. Convertimos datos dispersos en evidencia para tomar decisiones.</p>
+        <ul class="mt-5 divide-y divide-idborder border-t border-b border-idborder text-sm text-idblack">
+          <li class="py-3">Auditoría de bases de datos y calidad de datos.</li>
+          <li class="py-3">Conciliación operativa y financiera.</li>
+          <li class="py-3">Tableros y controles para monitoreo continuo.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-idblack">Cómo trabajamos</h2>
+        <p class="text-sm text-idmuted leading-relaxed mt-3">Con NDA desde el primer contacto, acceso mínimo y confidencialidad. Empezamos con una muestra de 50 filas para demostrar valor antes de cotizar.</p>
+        <ul class="mt-5 divide-y divide-idborder border-t border-b border-idborder text-sm text-idblack">
+          <li class="py-3">Diagnóstico piloto sin costo de 50 filas.</li>
+          <li class="py-3">Dictamen técnico y plan de trabajo.</li>
+          <li class="py-3">Implementación y monitoreo.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-idmuted">
+      <span>Ciudad de México, México · Cobertura nacional</span>
+      <a href="contacto.html" class="text-idblack font-extrabold uppercase tracking-[0.14em] border-b border-idblack pb-1 hover:opacity-75">Hablemos de tu caso &rarr;</a>
+    </div>
+  </div>
+</section><footer class="bg-idblack text-idwhite py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800 items-center">
+        
+        <!-- Logo en Footer -->
+        <div class="md:col-span-6 flex items-center space-x-3">
+          <img src="logo_yellow_clean.png" alt="Iddenox Logo" class="h-10 w-auto object-contain">
+          <div>
+            <span class="text-2xl font-black tracking-tight text-white leading-none">Iddenox</span>
+            <p class="text-xs text-slate-400 mt-1">Conciliación Operativa & Automatización de Bases de Datos</p>
+          </div>
+        </div>
+
+        <!-- Contacto Directo Oficial -->
+        <div class="md:col-span-6 flex flex-col md:items-end space-y-1 text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="text-idyellow font-bold">Contacto Corporativo:</span>
+            <a href="mailto:contacto@iddenox.com" class="text-white hover:text-idyellow transition-colors font-bold underline underline-offset-2">
+              contacto@iddenox.com
+            </a>
+          </div>
+          <div class="text-slate-400">
+            Ciudad de México, México &bull; Cobertura Nacional
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright y Leyenda Legal -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          &copy; 2026 Iddenox. Todos los derechos reservados.
+        </div>
+        <div class="flex items-center space-x-6">
+          <span>Confidencialidad Garantizada</span>
+          <span>&bull;</span>
+          <span>Cumplimiento LFPDPPP</span>
+          <span>&bull;</span>
+          <a href="confidencialidad.html" class="hover:text-white">Términos de Servicio</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes | Auditoría y Conciliación de Datos · Iddenox</title>
+  <link rel="icon" type="image/png" href="logo_yellow_clean.png">
+  <meta name="description" content="Piloto gratis, pago por conciliación, plan mensual autoservicio y plan dedicado personalizado.">
+
+  <!-- Google Fonts: Poppins (400, 600, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            idyellow: '#F4D036',
+            idblack: '#0C0E12',
+            idwhite: '#FFFFFF',
+            idgray: '#F5F6F7',
+            idborder: '#D9DDE2',
+            idmuted: '#525866',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0C0E12;
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    *, *::before, *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      background-image: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controles deslizantes editoriales: línea fina y selector cuadrado */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: #0C0E12;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="selection:bg-idblack selection:text-idyellow font-sans"><header class="w-full bg-idyellow border-b border-black/10 sticky top-0 z-50">
+    <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Logo Iddenox sobre Amarillo (Alineado a la izquierda) -->
+      <a href="index.html" class="flex items-center space-x-3 group shrink-0">
+        <img src="logo_white_clean.png" alt="Iddenox Logo" class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-none">
+          Iddenox
+        </span>
+      </a>
+
+      <!-- Navegación central amplia con espacio desahogado -->
+            <nav class="hidden lg:flex items-center space-x-6 text-xs uppercase font-bold tracking-wider text-idblack">
+        <a href="index.html" class="hover:opacity-75 transition-opacity">Inicio</a>
+        <a href="que-hacemos.html" class="hover:opacity-75 transition-opacity">Qué hacemos</a>
+        <a href="planes.html" class="hover:opacity-75 transition-opacity">Planes</a>
+        <a href="quienes-somos.html" class="hover:opacity-75 transition-opacity">Quiénes somos</a>
+        <a href="confidencialidad.html" class="hover:opacity-75 transition-opacity">Confidencialidad</a>
+        <a href="contacto.html" class="hover:opacity-75 transition-opacity">Contacto</a>
+      </nav>
+
+      <!-- Botón de acción alineado a la derecha extrema -->
+      <div class="flex items-center shrink-0">
+        <a href="contacto.html" class="px-4 py-2 bg-idblack text-idyellow font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-white hover:text-idblack transition-all">
+          Auditar 50 Filas
+        </a>
+      </div>
+    </div>
+  </header>
+<section class="bg-idwhite py-20 lg:py-28 border-b border-idborder">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4">
+          <span class="bg-idyellow px-2 py-0.5 tabular-nums">PLANES</span>
+          <span>Precios de lanzamiento</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-idblack leading-[1.12]">Tres formas de trabajar: por conciliación, autoservicio o dedicado.</h2>
+      </div>
+      <div class="lg:col-span-4 lg:pt-8">
+        <p class="text-sm text-idmuted leading-relaxed">Empieza con una conciliación gratis. Si el resultado te sirve, escalas a un plan mensual. Sin contratos forzosos.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 border border-idblack bg-idwhite mt-10 divide-y md:divide-y-0 md:divide-x divide-idblack">
+      <div class="p-7 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-idblack">Piloto / por conciliación</div>
+          <div class="mt-4 text-3xl font-extrabold tracking-tight text-idblack">100 <span class="text-base font-semibold">MXN</span></div>
+          <div class="text-xs font-bold uppercase tracking-wider text-idmuted mt-1">Primera conciliación gratis</div>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed mt-4">Archivos de hasta 1,000 registros. Sube dos archivos y define con qué empatar, o una sola tabla para revisar su calidad, duplicados y consistencia.</p>
+          <ul class="mt-5 divide-y divide-idborder border-t border-b border-idborder text-xs text-idblack">
+            <li class="py-2.5">Reporte de coincidencias, faltantes y diferencias.</li>
+            <li class="py-2.5">Ideal para una prueba puntual.</li>
+            <li class="py-2.5">Entrega en 48 h hábiles.</li>
+          </ul>
+        </div>
+        <a href="contacto.html" class="block w-full mt-7 py-3.5 bg-idwhite text-idblack font-extrabold text-xs uppercase tracking-[0.14em] text-center border border-idblack hover:bg-idgray transition-colors">Solicitar piloto</a>
+      </div>
+      <div class="p-7 sm:p-8 flex flex-col justify-between bg-idgray">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-idblack">Plan Especial</div>
+          <div class="mt-4 text-3xl font-extrabold tracking-tight text-idblack">7,000 <span class="text-base font-semibold">MXN / mes</span></div>
+          <div class="text-xs font-bold uppercase tracking-wider text-idmuted mt-1">Autoservicio con nuestro motor</div>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed mt-4">Conciliaciones durante todo el mes con nuestro motor de reglas y automatización. Para equipos que ya saben qué quieren conciliar.</p>
+          <ul class="mt-5 divide-y divide-idborder border-t border-b border-idborder text-xs text-idblack">
+            <li class="py-2.5">Archivos de hasta 1,000 registros cada uno.</li>
+            <li class="py-2.5">Uso razonable durante el mes.</li>
+            <li class="py-2.5">Soporte por correo y reporte mensual.</li>
+          </ul>
+        </div>
+        <a href="contacto.html" class="block w-full mt-7 py-3.5 bg-idblack text-idyellow font-extrabold text-xs uppercase tracking-[0.14em] text-center border border-idblack hover:bg-idyellow hover:text-idblack transition-colors">Solicitar plan</a>
+      </div>
+      <div class="p-7 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-[0.14em] text-idblack">Plan Dedicado</div>
+          <div class="mt-4 text-3xl font-extrabold tracking-tight text-idblack">20,000 <span class="text-base font-semibold">MXN / mes</span></div>
+          <div class="text-xs font-bold uppercase tracking-wider text-idmuted mt-1">Personalizado al 100%</div>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed mt-4">Para operaciones con varias fuentes, reglas a medida o alto volumen. Analista dedicado, SLA prioritario y acompañamiento mensual.</p>
+          <ul class="mt-5 divide-y divide-idborder border-t border-b border-idborder text-xs text-idblack">
+            <li class="py-2.5">Reglas y reportes a la medida.</li>
+            <li class="py-2.5">Sesión mensual de revisión ejecutiva.</li>
+            <li class="py-2.5">Soporte prioritario.</li>
+          </ul>
+        </div>
+        <a href="contacto.html" class="block w-full mt-7 py-3.5 bg-idwhite text-idblack font-extrabold text-xs uppercase tracking-[0.14em] text-center border border-idblack hover:bg-idgray transition-colors">Hablar con ventas</a>
+      </div>
+    </div>
+    <p class="text-[11px] text-idmuted mt-5 leading-relaxed">Precios en MXN, sujetos a alcance y volumen. La primera conciliación es gratis. Los planes mensuales se ajustan al número de fuentes, archivos y nivel de soporte.</p>
+  </div>
+</section>
+<section id="poliza" class="scroll-mt-20 bg-idgray py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Encabezado de sección numerada -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4">
+            <span class="bg-idyellow px-2 py-0.5 tabular-nums">06</span>
+            <span>Modelo de trabajo y auditoría piloto</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-idblack leading-[1.12]">
+            Dos etapas cronológicas y un piloto sin riesgo de 50 filas.
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:pt-8">
+          <p class="text-sm text-idmuted leading-relaxed">
+            Iniciamos probando el valor sobre una muestra real de 50 registros antes de cotizar. Después ejecutamos la depuración histórica y, si lo decides, la póliza de monitoreo continuo.
+          </p>
+        </div>
+      </div>
+
+      <!-- Línea cronológica editorial -->
+      <div class="hidden md:grid grid-cols-2 border-b border-idblack bg-idwhite">
+        <div class="px-7 py-4 border-r border-idblack flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 bg-idblack text-idyellow text-xs font-extrabold tabular-nums">FASE 01</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-idblack">Auditoría forense y puesta a punto</span>
+          </div>
+          <span class="text-xs font-semibold text-idmuted tabular-nums">Meses 1 al 3</span>
+        </div>
+        <div class="px-7 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 bg-idyellow text-idblack border border-idblack text-xs font-extrabold tabular-nums">FASE 02</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-idblack">Monitoreo y control continuo</span>
+          </div>
+          <span class="text-xs font-semibold text-idmuted tabular-nums">Mes 4 en adelante</span>
+        </div>
+      </div>
+
+      <!-- Comparativo de 2 etapas en retícula de 1px -->
+      <div class="grid grid-cols-1 md:grid-cols-2 border-x border-b border-idblack bg-idwhite divide-y md:divide-y-0 md:divide-x divide-idblack">
+
+        <!-- Etapa 1 -->
+        <div class="p-7 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-idborder">
+              <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-idblack">Etapa 1: Setup inicial</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 bg-idblack text-idwhite">3 meses</span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-idblack tracking-tight">
+              Auditoría forense y setup
+            </h3>
+            <p class="text-xs sm:text-sm text-idmuted mt-2">
+              Implementación de conectores de solo lectura y depuración completa de históricos.
+            </p>
+
+            <div class="my-6 p-5 bg-idgray border-l-4 border-idblack">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-idblack">Inversión a la medida</div>
+              <p class="text-xs text-idmuted mt-1 leading-relaxed">
+                Cotización formal entregada junto con el dictamen de la auditoría piloto, calculada según volumen de fuentes, almacenes y ERP.
+              </p>
+            </div>
+
+            <ul class="divide-y divide-idborder border-t border-b border-idborder text-xs sm:text-sm text-idblack">
+              <li class="py-3">Auditoría forense de discrepancias históricas (hasta 12 meses).</li>
+              <li class="py-3">Desarrollo de reglas y algoritmos de conciliación a medida.</li>
+              <li class="py-3">Cruce integral de CFDI 4.0 SAT vs. WMS almacén vs. ERP y bancos.</li>
+              <li class="py-3">Entrega de tableros ejecutivos de alerta temprana y trazabilidad.</li>
+            </ul>
+          </div>
+
+          <div class="mt-8">
+            <a href="contacto.html" class="block w-full py-3.5 bg-idblack text-idyellow font-extrabold text-xs uppercase tracking-[0.14em] text-center border border-idblack hover:bg-idyellow hover:text-idblack transition-colors">
+              Iniciar con piloto gratuito &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div class="p-7 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-idborder">
+              <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-idblack">Etapa 2: Continuidad</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 bg-idyellow text-idblack border border-idblack">Recurrente</span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-idblack tracking-tight">
+              Póliza de monitoreo continuo
+            </h3>
+            <p class="text-xs sm:text-sm text-idmuted mt-2">
+              Desde el mes 4 en adelante. Verificación automatizada semana a semana.
+            </p>
+
+            <div class="my-6 p-5 bg-idgray border-l-4 border-idyellow">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-idblack">Cuota mensual fija y transparente</div>
+              <p class="text-xs text-idmuted mt-1 leading-relaxed">
+                Póliza mensual ajustada a tu operación &middot; Cancelación libre en cualquier momento sin contratos forzosos ni penalizaciones.
+              </p>
+            </div>
+
+            <ul class="divide-y divide-idborder border-t border-b border-idborder text-xs sm:text-sm text-idblack">
+              <li class="py-3">Ejecución recurrente y automática de auditorías y conciliaciones semanales.</li>
+              <li class="py-3">Reporte ejecutivo semanal de descuadres para Dirección y Contraloría.</li>
+              <li class="py-3">Adaptación continua a nuevos catálogos, SKUs, RFCs y cuentas bancarias.</li>
+              <li class="py-3">Soporte prioritario y cero plazos forzosos.</li>
+            </ul>
+          </div>
+
+          <div class="mt-8">
+            <a href="mailto:contacto@iddenox.com?subject=Consulta%20P%C3%B3liza%20de%20Monitoreo%20Continuo%20-%20Iddenox" class="block w-full py-3.5 bg-idwhite text-idblack font-extrabold text-xs uppercase tracking-[0.14em] text-center border border-idblack hover:bg-idblack hover:text-idwhite transition-colors">
+              Consultar información por correo
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Subbloque 6B: Auditoría piloto de 50 filas + Formulario (#contacto) -->
+      
+</div>
+</section><footer class="bg-idblack text-idwhite py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800 items-center">
+        
+        <!-- Logo en Footer -->
+        <div class="md:col-span-6 flex items-center space-x-3">
+          <img src="logo_yellow_clean.png" alt="Iddenox Logo" class="h-10 w-auto object-contain">
+          <div>
+            <span class="text-2xl font-black tracking-tight text-white leading-none">Iddenox</span>
+            <p class="text-xs text-slate-400 mt-1">Conciliación Operativa & Automatización de Bases de Datos</p>
+          </div>
+        </div>
+
+        <!-- Contacto Directo Oficial -->
+        <div class="md:col-span-6 flex flex-col md:items-end space-y-1 text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="text-idyellow font-bold">Contacto Corporativo:</span>
+            <a href="mailto:contacto@iddenox.com" class="text-white hover:text-idyellow transition-colors font-bold underline underline-offset-2">
+              contacto@iddenox.com
+            </a>
+          </div>
+          <div class="text-slate-400">
+            Ciudad de México, México &bull; Cobertura Nacional
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright y Leyenda Legal -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          &copy; 2026 Iddenox. Todos los derechos reservados.
+        </div>
+        <div class="flex items-center space-x-6">
+          <span>Confidencialidad Garantizada</span>
+          <span>&bull;</span>
+          <span>Cumplimiento LFPDPPP</span>
+          <span>&bull;</span>
+          <a href="confidencialidad.html" class="hover:text-white">Términos de Servicio</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confidencialidad y manejo de datos | Iddenox</title>
+  <link rel="icon" type="image/png" href="logo_yellow_clean.png">
+  <meta name="description" content="NDA, acceso mínimo, cifrado, bitácora, retención y cumplimiento LFPDPPP.">
+
+  <!-- Google Fonts: Poppins (400, 600, 800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            idyellow: '#F4D036',
+            idblack: '#0C0E12',
+            idwhite: '#FFFFFF',
+            idgray: '#F5F6F7',
+            idborder: '#D9DDE2',
+            idmuted: '#525866',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0C0E12;
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    *, *::before, *::after {
+      box-shadow: none !important;
+      text-shadow: none !important;
+      background-image: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controles deslizantes editoriales: línea fina y selector cuadrado */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: #0C0E12;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: #F4D036;
+      border: 2px solid #0C0E12;
+      border-radius: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="selection:bg-idblack selection:text-idyellow font-sans"><header class="w-full bg-idyellow border-b border-black/10 sticky top-0 z-50">
+    <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Logo Iddenox sobre Amarillo (Alineado a la izquierda) -->
+      <a href="index.html" class="flex items-center space-x-3 group shrink-0">
+        <img src="logo_white_clean.png" alt="Iddenox Logo" class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-none">
+          Iddenox
+        </span>
+      </a>
+
+      <!-- Navegación central amplia con espacio desahogado -->
+            <nav class="hidden lg:flex items-center space-x-6 text-xs uppercase font-bold tracking-wider text-idblack">
+        <a href="index.html" class="hover:opacity-75 transition-opacity">Inicio</a>
+        <a href="que-hacemos.html" class="hover:opacity-75 transition-opacity">Qué hacemos</a>
+        <a href="planes.html" class="hover:opacity-75 transition-opacity">Planes</a>
+        <a href="quienes-somos.html" class="hover:opacity-75 transition-opacity">Quiénes somos</a>
+        <a href="confidencialidad.html" class="hover:opacity-75 transition-opacity">Confidencialidad</a>
+        <a href="contacto.html" class="hover:opacity-75 transition-opacity">Contacto</a>
+      </nav>
+
+      <!-- Botón de acción alineado a la derecha extrema -->
+      <div class="flex items-center shrink-0">
+        <a href="contacto.html" class="px-4 py-2 bg-idblack text-idyellow font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-white hover:text-idblack transition-all">
+          Auditar 50 Filas
+        </a>
+      </div>
+    </div>
+  </header><section id="confidencialidad" class="scroll-mt-20 bg-idwhite py-20 lg:py-28 border-b border-idborder">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Encabezado de sección numerada -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-idblack">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-idblack mb-4">
+            <span class="bg-idyellow px-2 py-0.5 tabular-nums">05</span>
+            <span>Gobierno, seguridad y cumplimiento</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-idblack leading-[1.12]">
+            Confidencialidad y manejo de datos.
+          </h2>
+        </div>
+        <div class="lg:col-span-4 lg:pt-8">
+          <p class="text-sm text-idmuted leading-relaxed">
+            Auditamos bases críticas bajo controles estrictos de seguridad de la información y minimización de datos. Tu empresa conserva en todo momento la titularidad y el control absoluto de su información.
+          </p>
+        </div>
+      </div>
+
+      <!-- Matriz de 6 controles en retícula de 1px -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-idblack">
+
+        <!-- Control 01: NDA -->
+        <div class="p-7 border-b border-idborder md:border-r lg:border-r">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idmuted tabular-nums mb-2">Control 01</div>
+          <h3 class="text-base font-extrabold text-idblack mb-2.5">Convenio de confidencialidad (NDA)</h3>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+            Firmamos acuerdo bilateral de confidencialidad y no divulgación antes de recibir cualquier muestra, esquema de tablas o documento fiscal.
+          </p>
+        </div>
+
+        <!-- Control 02: Acceso mínimo -->
+        <div class="p-7 border-b border-idborder lg:border-r">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idmuted tabular-nums mb-2">Control 02</div>
+          <h3 class="text-base font-extrabold text-idblack mb-2.5">Acceso mínimo y anonimización</h3>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+            Trabajamos con privilegios de solo lectura o con extractos anonimizados (claves y montos, sin datos nominativos innecesarios), sin permisos de escritura en producción.
+          </p>
+        </div>
+
+        <!-- Control 03: Cifrado -->
+        <div class="p-7 border-b border-idborder md:border-r lg:border-r-0">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idmuted tabular-nums mb-2">Control 03</div>
+          <h3 class="text-base font-extrabold text-idblack mb-2.5">Cifrado en tránsito y en reposo</h3>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+            Toda entrega y procesamiento de archivos opera sobre canales cifrados (TLS 1.3) y entornos aislados con cifrado AES-256 durante la ventana de auditoría.
+          </p>
+        </div>
+
+        <!-- Control 04: Bitácora -->
+        <div class="p-7 border-b md:border-b-0 lg:border-b-0 border-idborder lg:border-r">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idmuted tabular-nums mb-2">Control 04</div>
+          <h3 class="text-base font-extrabold text-idblack mb-2.5">Bitácora auditable de operaciones</h3>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+            Cada carga de archivo, consulta ejecutada, regla de conciliación y entrega de dictamen queda registrada con fecha, hora y usuario responsable.
+          </p>
+        </div>
+
+        <!-- Control 05: Retención y borrado -->
+        <div class="p-7 border-b md:border-b-0 border-idborder md:border-r lg:border-r">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idmuted tabular-nums mb-2">Control 05</div>
+          <h3 class="text-base font-extrabold text-idblack mb-2.5">Retención acotada y borrado verificado</h3>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+            Los insumos se conservan únicamente durante el ciclo de análisis pactado. Al cierre del diagnóstico o a solicitud del cliente, ejecutamos borrado definitivo con constancia escrita.
+          </p>
+        </div>
+
+        <!-- Control 06: LFPDPPP -->
+        <div class="p-7 bg-idgray">
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idblack tabular-nums mb-2 flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 bg-idyellow border border-idblack"></span>
+            <span>Control 06</span>
+          </div>
+          <h3 class="text-base font-extrabold text-idblack mb-2.5">Cumplimiento LFPDPPP</h3>
+          <p class="text-xs sm:text-sm text-idmuted leading-relaxed">
+            Tratamiento alineado a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México), con finalidad estrictamente estadística y de validación algorítmica.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Resumen contractual de privacidad -->
+      <div class="mt-6 border border-idblack bg-idblack text-idwhite px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="iddenox_symbol_yellow.svg" alt="Símbolo Iddenox" class="w-7 h-7 shrink-0">
+          <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
+            <strong class="font-extrabold text-idwhite">Uso exclusivamente analítico:</strong> tus datos anonimizados nunca se comparten con terceros ni se utilizan para entrenar modelos externos. Solo entregamos el dictamen de hallazgos a tu Dirección.
+          </p>
+        </div>
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-idyellow shrink-0">
+          NDA &middot; LFPDPPP
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- SECCIÓN 06: PÓLIZA, AUDITORÍA PILOTO (50 FILAS) Y FORMA  -->
+  <!-- ======================================================== -->
+  <footer class="bg-idblack text-idwhite py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800 items-center">
+        
+        <!-- Logo en Footer -->
+        <div class="md:col-span-6 flex items-center space-x-3">
+          <img src="logo_yellow_clean.png" alt="Iddenox Logo" class="h-10 w-auto object-contain">
+          <div>
+            <span class="text-2xl font-black tracking-tight text-white leading-none">Iddenox</span>
+            <p class="text-xs text-slate-400 mt-1">Conciliación Operativa & Automatización de Bases de Datos</p>
+          </div>
+        </div>
+
+        <!-- Contacto Directo Oficial -->
+        <div class="md:col-span-6 flex flex-col md:items-end space-y-1 text-xs">
+          <div class="flex items-center space-x-2">
+            <span class="text-idyellow font-bold">Contacto Corporativo:</span>
+            <a href="mailto:contacto@iddenox.com" class="text-white hover:text-idyellow transition-colors font-bold underline underline-offset-2">
+              contacto@iddenox.com
+            </a>
+          </div>
+          <div class="text-slate-400">
+            Ciudad de México, México &bull; Cobertura Nacional
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright y Leyenda Legal -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          &copy; 2026 Iddenox. Todos los derechos reservados.
+        </div>
+        <div class="flex items-center space-x-6">
+          <span>Confidencialidad Garantizada</span>
+          <span>&bull;</span>
+          <span>Cumplimiento LFPDPPP</span>
+          <span>&bull;</span>
+          <a href="confidencialidad.html" class="hover:text-white">Términos de Servicio</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>
