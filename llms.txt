@@ -1,0 +1,9 @@
+# Iddenox
+> Consultoría mexicana de auditoría de bases de datos y conciliación operativa para PYMES. Integridad, duplicados, consistencia, trazabilidad y cruces entre ERP, SAT, bancos e inventario.
+
+- [Inicio](https://iddenox.com/)
+- [Qué hacemos](https://iddenox.com/que-hacemos.html)
+- [Planes](https://iddenox.com/planes.html)
+- [Quiénes somos](https://iddenox.com/quienes-somos.html)
+- [Confidencialidad](https://iddenox.com/confidencialidad.html)
+- [Contacto](https://iddenox.com/contacto.html)

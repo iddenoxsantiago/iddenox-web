@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iddenox.com/sitemap.xml
