@@ -15,9 +15,6 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -87,24 +84,39 @@
       border-radius: 0;
       cursor: pointer;
     }
+    header summary::-webkit-details-marker {
+      display: none;
+    }
   </style>
   <link rel="canonical" href="https://iddenox.com/">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Iddenox", "url": "https://iddenox.com/", "logo": "https://iddenox.com/iddenox_logo_yellow.png", "description": "Consultoría mexicana de auditoría de bases de datos y conciliación operativa.", "areaServed": {"@type": "Country", "name": "México"}}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Iddenox">
+  <meta property="og:title" content="Iddenox | Auditoría de Datos y Conciliación Operativa">
+  <meta property="og:description" content="Consultoría mexicana de auditoría de bases de datos y conciliación operativa: integridad, duplicados, consistencia y cruces ERP, SAT, bancos e inventario.">
+  <meta property="og:url" content="https://iddenox.com/">
+  <meta property="og:image" content="https://iddenox.com/iddenox_logo_yellow.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Iddenox | Auditoría de Datos y Conciliación Operativa">
+  <meta name="twitter:description" content="Consultoría mexicana de auditoría de bases de datos y conciliación operativa: integridad, duplicados, consistencia y cruces ERP, SAT, bancos e inventario.">
+  <meta name="twitter:image" content="https://iddenox.com/iddenox_logo_yellow.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://iddenox.com/#organization", "name": "Iddenox", "url": "https://iddenox.com/", "logo": "https://iddenox.com/iddenox_logo_yellow.png", "description": "Consultoría mexicana de auditoría de bases de datos y conciliación operativa.", "email": "contacto@iddenox.com", "address": {"@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX"}, "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contacto@iddenox.com", "areaServed": "MX", "availableLanguage": "es"}, "areaServed": {"@type": "Country", "name": "México"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://iddenox.com/#website", "name": "Iddenox", "url": "https://iddenox.com/", "inLanguage": "es-MX", "publisher": {"@id": "https://iddenox.com/#organization"}}</script>
 </head>
 <body class="selection:bg-idblack selection:text-idyellow font-sans"><header class="w-full bg-idyellow border-b border-black/10 sticky top-0 z-50">
-    <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+    <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-3">
       
       <!-- Logo Iddenox sobre Amarillo (Alineado a la izquierda) -->
-      <a href="index.html" class="flex items-center space-x-3 group shrink-0">
-        <img src="logo_white_clean.png" alt="Iddenox Logo" class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
+      <a href="/" class="flex items-center space-x-3 group shrink-0">
+        <img src="logo_white_clean.png" alt="Iddenox Logo" width="267" height="309" class="h-11 w-auto object-contain transition-transform group-hover:scale-105">
         <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-none">
           Iddenox
         </span>
       </a>
 
       <!-- Navegación central amplia con espacio desahogado -->
-            <nav class="hidden lg:flex items-center space-x-6 text-xs uppercase font-bold tracking-wider text-idblack">
-        <a href="index.html" class="hover:opacity-75 transition-opacity">Inicio</a>
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center space-x-6 text-xs uppercase font-bold tracking-wider text-idblack">
+        <a href="/" class="hover:opacity-75 transition-opacity">Inicio</a>
         <a href="que-hacemos.html" class="hover:opacity-75 transition-opacity">Qué hacemos</a>
         <a href="planes.html" class="hover:opacity-75 transition-opacity">Planes</a>
         <a href="quienes-somos.html" class="hover:opacity-75 transition-opacity">Quiénes somos</a>
@@ -112,14 +124,31 @@
         <a href="contacto.html" class="hover:opacity-75 transition-opacity">Contacto</a>
       </nav>
 
-      <!-- Botón de acción alineado a la derecha extrema -->
-      <div class="flex items-center shrink-0">
-        <a href="contacto.html" class="px-4 py-2 bg-idblack text-idyellow font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-white hover:text-idblack transition-all">
+      <!-- Botón de acción y menú móvil (< lg) -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="contacto.html" class="px-3 sm:px-4 py-2 bg-idblack text-idyellow font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-white hover:text-idblack transition-all">
           Auditar 50 Filas
         </a>
+        <details class="lg:hidden relative">
+          <summary aria-label="Abrir menú de navegación" class="list-none cursor-pointer px-3 py-2 border border-idblack text-idblack font-extrabold text-xs uppercase tracking-wider rounded-lg select-none hover:bg-idblack hover:text-idyellow transition-colors flex items-center gap-1.5">
+            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+            <span class="hidden sm:inline">Menú</span>
+          </summary>
+          <nav aria-label="Navegación móvil" class="absolute right-0 top-full mt-2 w-60 max-w-[calc(100vw-2.5rem)] bg-idyellow border border-idblack px-4 py-2 flex flex-col divide-y divide-black/15 text-xs uppercase font-bold tracking-wider text-idblack z-50">
+            <a href="/" class="py-3 hover:opacity-75">Inicio</a>
+            <a href="que-hacemos.html" class="py-3 hover:opacity-75">Qué hacemos</a>
+            <a href="planes.html" class="py-3 hover:opacity-75">Planes</a>
+            <a href="quienes-somos.html" class="py-3 hover:opacity-75">Quiénes somos</a>
+            <a href="confidencialidad.html" class="py-3 hover:opacity-75">Confidencialidad</a>
+            <a href="contacto.html" class="py-3 hover:opacity-75">Contacto</a>
+          </nav>
+        </details>
       </div>
     </div>
-  </header><section class="bg-idwhite pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-idblack">
+  </header>
+  <main><section class="bg-idwhite pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-idblack">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
 
       <!-- Cintillo editorial superior -->
@@ -255,10 +284,6 @@
     </div>
   </section>
 
-  <!-- ======================================================== -->
-  <!-- SECCIÓN 01: QUÉ AUDITAMOS Y ESCENARIOS DE RIESGO         -->
-  <!-- ======================================================== -->
-  
 <section class="bg-idwhite py-16 lg:py-24 border-b border-idborder">
   <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -276,18 +301,21 @@
       </div>
     </div>
   </div>
-</section><footer class="bg-idblack text-idwhite py-14 border-t border-slate-800">
+</section></main>
+  <footer class="bg-idblack text-idwhite py-14 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800 items-center">
         
         <!-- Logo en Footer -->
         <div class="md:col-span-6 flex items-center space-x-3">
-          <img src="logo_yellow_clean.png" alt="Iddenox Logo" class="h-10 w-auto object-contain">
-          <div>
-            <span class="text-2xl font-black tracking-tight text-white leading-none">Iddenox</span>
-            <p class="text-xs text-slate-400 mt-1">Conciliación Operativa & Automatización de Bases de Datos</p>
-          </div>
+          <a href="/" class="flex items-center space-x-3 group">
+            <img src="logo_yellow_clean.png" alt="Iddenox Logo" width="267" height="309" class="h-10 w-auto object-contain">
+            <div>
+              <span class="text-2xl font-black tracking-tight text-white leading-none">Iddenox</span>
+              <p class="text-xs text-slate-400 mt-1">Conciliación Operativa &amp; Automatización de Bases de Datos</p>
+            </div>
+          </a>
         </div>
 
         <!-- Contacto Directo Oficial -->
@@ -305,17 +333,27 @@
 
       </div>
 
+      <!-- Enlaces del sitio -->
+      <nav aria-label="Navegación del pie de página" class="py-6 border-b border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <a href="/" class="hover:text-idyellow transition-colors">Inicio</a>
+        <a href="que-hacemos.html" class="hover:text-idyellow transition-colors">Qué hacemos</a>
+        <a href="planes.html" class="hover:text-idyellow transition-colors">Planes</a>
+        <a href="quienes-somos.html" class="hover:text-idyellow transition-colors">Quiénes somos</a>
+        <a href="confidencialidad.html" class="hover:text-idyellow transition-colors">Confidencialidad</a>
+        <a href="contacto.html" class="hover:text-idyellow transition-colors">Contacto</a>
+      </nav>
+
       <!-- Copyright y Leyenda Legal -->
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
         <div>
           &copy; 2026 Iddenox. Todos los derechos reservados.
         </div>
-        <div class="flex items-center space-x-6">
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1">
           <span>Confidencialidad Garantizada</span>
           <span>&bull;</span>
           <span>Cumplimiento LFPDPPP</span>
           <span>&bull;</span>
-          <a href="confidencialidad.html" class="hover:text-white">Términos de Servicio</a>
+          <a href="confidencialidad.html" class="hover:text-white">Confidencialidad</a>
         </div>
       </div>
 

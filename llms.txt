@@ -1,6 +1,42 @@
 # Iddenox
-> Consultoría mexicana de auditoría de bases de datos y conciliación operativa para PYMES. Integridad, duplicados, consistencia, trazabilidad y cruces entre ERP, SAT, bancos e inventario.
 
+> Consultoría mexicana de auditoría de bases de datos y conciliación operativa para PYMES y empresas medianas en México. Operamos en modo solo lectura y bajo NDA para verificar integridad, duplicados, consistencia, trazabilidad y cruces automatizados entre ERP, SAT CFDI 4.0, bancos e inventario sin cambiar tus sistemas.
+
+## Perfil de cliente (ICP)
+- Empresas y PYMES en México (sede en Ciudad de México, cobertura nacional) con operación comercial, distribución, mayoristas o financieras que manejan alto volumen de facturas, cobros, pagos y movimientos de almacén.
+- Fuentes compatibles: ERPs (Microsoft Dynamics, SAP Business One, Aspel SAE, Microsip, Intelisis), CFDI 4.0 XML del SAT, estados de cuenta bancarios (BBVA, Banorte, Santander, pasarelas SPEI), WMS y archivos SQL (solo lectura), CSV o Excel.
+- Interlocutores habituales: Dirección General, Dirección de Finanzas y Contraloría.
+
+## Oferta y cinco frentes de auditoría
+1. **Integridad de datos**: campos críticos nulos, claves rotas, montos alterados, impuestos mal calculados y registros huérfanos.
+2. **Duplicados**: detección exacta y difusa de facturas, proveedores, SKUs, clientes y pagos repetidos.
+3. **Consistencia**: reglas de negocio, fechas contables vs. fiscales, estatus de cancelación y concordancia entre pólizas y auxiliares.
+4. **Trazabilidad**: cadena verificable desde orden de compra o salida de almacén hasta CFDI timbrado, póliza y flujo en banco.
+5. **Conciliación ERP / SAT / Banco / Inventario**: cruce masivo de UUID CFDI 4.0, movimientos SPEI, existencias WMS y registros del ERP.
+
+## Piloto gratuito de 50 filas
+- **Costo**: Gratis ($0 MXN), sin riesgo y sin compromiso.
+- **Cómo funciona**: se firma NDA bilateral y se envía una muestra anonimizada de 50 filas en CSV, Excel o XML (claves y montos, sin datos nominativos innecesarios).
+- **Entregable**: dictamen técnico en 48 horas hábiles con las inconsistencias detectadas fila por fila y su impacto estimado en MXN.
+
+## Planes (precios publicados en MXN, sin contratos forzosos)
+- **Diagnóstico Piloto de 50 filas**: $0 MXN (entrega en 48 h hábiles bajo NDA).
+- **Pago por conciliación**: $100 MXN por evento (archivos de hasta 1,000 registros; entrega en 48 h hábiles).
+- **Plan Especial**: $7,000 MXN / mes (autoservicio con motor de reglas y automatización, archivos de hasta 1,000 registros, soporte por correo y reporte mensual).
+- **Plan Dedicado**: $20,000 MXN / mes (múltiples fuentes, reglas y reportes a medida, analista dedicado, sesión mensual de revisión ejecutiva y soporte prioritario).
+
+## Confidencialidad y cumplimiento
+- Convenio bilateral de confidencialidad (NDA) previo a recibir información.
+- Acceso mínimo de solo lectura o extractos anonimizados; nunca se escribe en sistemas productivos.
+- Cifrado en tránsito (TLS 1.3) y en reposo (AES-256), bitácora auditable de operaciones, retención acotada y borrado verificado con constancia escrita.
+- Alineado a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, México).
+
+## Contacto
+- Correo corporativo: contacto@iddenox.com
+- Ubicación: Ciudad de México, México (cobertura nacional)
+- Formulario de piloto: https://iddenox.com/contacto.html
+
+## Páginas del sitio
 - [Inicio](https://iddenox.com/)
 - [Qué hacemos](https://iddenox.com/que-hacemos.html)
 - [Planes](https://iddenox.com/planes.html)
