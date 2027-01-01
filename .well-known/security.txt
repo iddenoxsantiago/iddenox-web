@@ -1,0 +1,5 @@
+Contact: mailto:contacto@iddenox.com
+Expires: 2027-12-31T23:59:59Z
+Canonical: https://iddenox.com/.well-known/security.txt
+Preferred-Languages: es, en
+Policy: https://iddenox.com/confidencialidad.html
